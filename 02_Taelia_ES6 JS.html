@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .input-group {
+      margin-bottom: 10px;
+    }
+    input {
+        margin: 5px;
+        margin-right: 2px;
+        padding: 5px;
+    }
+    button {
+        margin: 10px;
+        margin-left: 0px;
+        padding: 6px 12px;
+    }
+
+    </style>
+</head>
+<body id ="body">
+    <div class="input-group">
+    <label for = "height">Height:</label>
+    <input id="height" type ="number" value="" placeholder="Height (e.g. 100px)">px
+    <br>
+    <label for = "width">Width:</label>
+    <input id="width" type ="number" value="" placeholder="Width (e.g. 100px)">px
+    <br>
+    <label for = "borderWidth">Border width:</label>
+    <input id="borderWidth" type ="number" value="" placeholder="Border width (e.g. 3px)">px
+    <br>
+    <button type = "button" id = "btn">Click me to create a div</button>
+    <button onclick = "clearInputs()" id = "btn1">Clear history</button>
+    </div>
+<script>
+// ES6 JS default parameter exercise
+    let btn = document.querySelector("#btn");
+    let body = document.querySelector("#body");
+   
+    btn.addEventListener("click", function() {
+        let inputs = document.querySelectorAll("input");        //HTML collection (array)
+        let divlist = []
+        for (let i = 0; i < inputs.length; i++) {               //for of loop would be easier********
+            if (inputs[i].value == "") {
+                divlist.push(undefined);
+            } else {
+                divlist.push(inputs[i].value)                   //".value" indicate the value of input
+            }
+        };
+        CreateDiv(divlist[0], divlist[1], divlist[2]);          //argument
+        
+    });
+
+    function clearInputs() {
+        document.getElementById("height").value = "";
+        document.getElementById("width").value = "";
+        document.getElementById("borderWidth").value = "";        
+    };
+
+    //create element and find div's element
+    //absolute length "px"
+    function CreateDiv(h="100", w="100", bw="3") {
+        let div = document.createElement("div");
+        div.style.height = h+"px";
+        div.style.width = w+"px";
+        div.style.border = "dashed";
+        div.style.borderWidth = bw+"px";
+        div.style.color = "blue"
+        div.style.backgroundColor = 'aquamarine';
+        div.style.marginBottom = '10px';
+
+        div.innerText = "It is a tailar-made div box!";
+        body.insertBefore(div, body.lastChild);     //everytime before lastChild of body
+
+        setTimeout(() => {
+            div.remove();
+        }, 3000);
+    };
+
+</script>
+</body>
+</html>
